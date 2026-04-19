@@ -1,0 +1,204 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🌌 BACKGROUND */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+
+  /* PRO BLACK GRADIENT */
+  background: radial-gradient(circle at top, #1a1a1a, #000000 70%);
+  color: white;
+}
+
+/* 🧊 GLASS CONTAINER */
+.wrapper {
+  padding: 35px 40px;
+  border-radius: 20px;
+
+  background: rgba(20, 20, 20, 0.9);
+  backdrop-filter: blur(15px);
+
+  box-shadow: 
+    0 0 20px rgba(0,0,0,0.8),
+    0 0 40px rgba(0,0,0,0.6);
+
+  transition: 0.3s;
+}
+
+/* Glow on hover */
+.wrapper:hover {
+  box-shadow: 
+    0 0 25px rgba(0, 200, 255, 0.3),
+    0 0 50px rgba(0, 200, 255, 0.2);
+}
+
+/* HEADER */
+.wrapper header {
+  display: flex;
+  color: #ccc;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h2 {
+  font-size: 1.6rem;
+  color: #fff;
+}
+
+header .column {
+  display: flex;
+  align-items: center;
+}
+
+header span {
+  font-weight: 500;
+  margin-right: 15px;
+  font-size: 1.1rem;
+}
+
+/* 🎚 SLIDER */
+.volume-slider input {
+  accent-color: cyan;
+}
+
+/* 🎛 TOGGLE SWITCH */
+.keys-checkbox input {
+  height: 30px;
+  width: 60px;
+  cursor: pointer;
+  appearance: none;
+  position: relative;
+  background: #333;
+  border-radius: 20px;
+}
+
+.keys-checkbox input::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #888;
+  transform: translateY(-50%);
+  transition: 0.3s;
+}
+
+.keys-checkbox input:checked::before {
+  left: 35px;
+  background: cyan;
+}
+
+/* 🎹 PIANO */
+.piano-keys {
+  display: flex;
+  list-style: none;
+  margin-top: 40px;
+}
+
+/* KEYS */
+.piano-keys .key {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  text-transform: uppercase;
+  transition: 0.1s;
+}
+
+/* ⚪ WHITE KEYS */
+.piano-keys .white {
+  height: 230px;
+  width: 70px;
+  border-radius: 8px;
+  border: 1px solid #000;
+
+  background: linear-gradient(#ffffff 95%, #dcdcdc 5%);
+}
+
+.piano-keys .white.active {
+  background: linear-gradient(#fff, #ccc);
+  box-shadow: inset -5px 5px 20px rgba(0,0,0,0.3);
+}
+
+/* ⚫ BLACK KEYS */
+.piano-keys .black {
+  z-index: 2;
+  width: 44px;
+  height: 140px;
+  margin: 0 -22px;
+  border-radius: 0 0 5px 5px;
+
+  background: linear-gradient(#111, #000);
+}
+
+.piano-keys .black.active {
+  background: linear-gradient(#000, #444);
+  box-shadow: inset -5px -10px 10px rgba(255,255,255,0.1);
+}
+
+/* 🎵 KEY LABEL */
+.piano-keys .key span {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  color: #aaa;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.piano-keys .black span {
+  bottom: 13px;
+  color: #777;
+}
+
+/* HIDE LABEL */
+.piano-keys .key.hide span {
+  display: none;
+}
+
+/* 📱 RESPONSIVE */
+@media screen and (max-width: 815px) {
+  .wrapper {
+    padding: 25px;
+  }
+
+  header {
+    flex-direction: column;
+  }
+
+  header :where(h2, .column) {
+    margin-bottom: 13px;
+  }
+
+  .piano-keys {
+    margin-top: 20px;
+  }
+
+  .piano-keys .black {
+    height: 100px;
+    width: 40px;
+    margin: 0 -20px;
+  }
+
+  .piano-keys .white {
+    height: 180px;
+    width: 60px;
+  }
+}
+
+@media screen and (max-width: 615px) {
+  .piano-keys .white {
+    width: 50px;
+  }
+}
