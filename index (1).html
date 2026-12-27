@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playable Piano JavaScript | CodingStella</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="piano">
+    <header>
+      <h1>CM Grand</h1>
+      <output id="now" aria-live="polite">Play a key</output>
+    </header>
+    <div class="controls">
+      <label>Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+      <label><input id="labels" type="checkbox" checked> Key letters</label>
+      <span><button id="down" aria-label="Octave down">−</button> <b id="octave">Octave 4</b> <button id="up" aria-label="Octave up">+</button></span>
+      <button id="record">Record</button>
+      <button id="play" disabled>Play back</button>
+    </div>
+    <div class="controls">
+      <label>Sound <select id="sound"><option>Piano</option><option>Organ</option><option>Music box</option><option>Synth</option></select></label>
+      <label>Reverb <input id="reverb" type="range" min="0" max="1" step="0.01" value="0.25"></label>
+      <label>Tempo <input id="tempo" type="number" min="40" max="220" value="90"></label>
+      <button id="metro">Start metronome</button>
+      <label>Learn <select id="song"><option value="">Free play</option><option value="twinkle">Twinkle Twinkle</option><option value="joy">Ode to Joy</option></select></label>
+    </div>
+    <canvas id="wave" width="900" height="70" aria-hidden="true"></canvas>
+    <div class="felt"></div>
+    <div id="keys"></div>
+    <p>Hold Space to sustain. Press Z or X to change octave. Drag across keys to glide.</p>
+  </main>
+</body>
+</html>
